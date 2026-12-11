@@ -1,0 +1,7 @@
+.env*
+data/
+*.tif
+__pycache__/
+.pytest_cache/
+.vercel/
+*.pyc

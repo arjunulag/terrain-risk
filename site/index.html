@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>terrain-risk: what a 10 m map hides from a route planner</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+  .sub { color: #555; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border-bottom: 1px solid #ddd; padding: .45rem .6rem; text-align: left; }
+  th { background: #f5f5f7; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  img { max-width: 100%; border: 1px solid #eee; }
+  .note { background: #f5f5f7; padding: .8rem 1rem; border-radius: 6px; }
+  footer { color: #777; font-size: .9rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>What a 10 m map hides from a route planner</h1>
+<p class="sub">Real 1 m lidar terrain west of Ellensburg, WA (USGS 3DEP). 300 planned routes, each scored on the 1 m truth.</p>
+
+<p>A long-range planner often only has a coarse elevation map. A 10 m cell can look gentle while hiding a gully or cut bank. Here, any 1 m ground steeper than 25 degrees counts as unsafe. I compared routes planned on the 10 m slope, on a small model's guess of the hidden steepness, and on the true value.</p>
+
+<h2>Results (train on one tile, test on the other)</h2>
+<table>
+  <tr><th>Planner uses</th><th>Unsafe m per km</th><th>Routes with 10 m+ unsafe</th><th>Mean length</th></tr>
+  <tr><td>10 m slope</td><td class="n">5.32</td><td class="n">31.8%</td><td class="n">1,435 m</td></tr>
+  <tr><td>Model's guess</td><td class="n">0.46</td><td class="n">0.3%</td><td class="n">1,450 m</td></tr>
+  <tr><td>True 95th-percentile slope (ceiling)</td><td class="n">0.39</td><td class="n">0.0%</td><td class="n">1,451 m</td></tr>
+</table>
+<p>The 10 m slope flagged only 21% of the 2,188 cells that hide steep ground. The model (a linear quantile regression on three map features) flagged 93% and wrongly blocked 1.5% of safe cells. Routes got about 1% longer.</p>
+
+<img src="maps.png" alt="Three maps of the test tile: the 10 m slope, the model's guess, and the 1 m truth">
+<p></p>
+<img src="routes.png" alt="Three example routes from each planner over the 1 m unsafe ground">
+
+<div class="note">
+<p><strong>Other direction:</strong> trained on the gentle tile and tested on the steep one, unsafe meters per km fell from 2.72 to 0.23, but the model blocked 9% of safe cells, so only 94 of 300 routes were possible (113 with the 10 m slope). Trained on gentle ground, it is too cautious on steep ground.</p>
+<p><strong>Limits:</strong> slope is the only hazard; 25 degrees is a round number, not a vehicle spec; two tiles from one region; plain Dijkstra with no vehicle dynamics. Ran on a laptop.</p>
+</div>
+
+<footer>Arjun Ulag · <a href="https://github.com/arjunulag/terrain-risk">GitHub</a> · Elevation data: USGS 3D Elevation Program (public domain)</footer>
+</body>
+</html>

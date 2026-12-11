@@ -1,0 +1,119 @@
+{
+  "settings": {
+    "limit_deg": 25.0,
+    "cell_m": 10,
+    "quantile": 0.9,
+    "pairs": 300,
+    "min_dist_m": 800.0,
+    "seed": 7
+  },
+  "runs": [
+    {
+      "train_tile": "train",
+      "test_tile": "test",
+      "pairs": 300,
+      "compared_pairs": 299,
+      "model": {
+        "cells": 40000,
+        "danger_cells": 2188,
+        "coverage_pred_ge_true": 0.8552,
+        "danger_flagged_by_coarse_slope": 0.21023765996343693,
+        "danger_flagged_by_model": 0.9314442413162706,
+        "safe_cells_blocked_by_model": 0.014968792975774886,
+        "safe_cells_blocked_by_coarse": 0.0,
+        "beta": [
+          1.7371700448409588,
+          0.692349530281313,
+          0.9808697420435689,
+          12.91225969490712
+        ],
+        "feature_names": [
+          "intercept",
+          "coarse_slope_deg",
+          "roughness_deg",
+          "range_per_cell"
+        ]
+      },
+      "planners": {
+        "coarse_slope": {
+          "reached": 300,
+          "mean_length_m": 1434.7937124998423,
+          "mean_unsafe_m": 7.627812044335231,
+          "median_unsafe_m": 2.925959094565024,
+          "unsafe_m_per_km": 5.316312706058132,
+          "share_paths_ge_10m_unsafe": 0.3177257525083612
+        },
+        "learned_p95": {
+          "reached": 299,
+          "mean_length_m": 1449.6635190036027,
+          "mean_unsafe_m": 0.6688824244795061,
+          "median_unsafe_m": 0.0,
+          "unsafe_m_per_km": 0.46140529558145255,
+          "share_paths_ge_10m_unsafe": 0.0033444816053511705
+        },
+        "oracle_p95": {
+          "reached": 300,
+          "mean_length_m": 1451.3447894349601,
+          "mean_unsafe_m": 0.5677623219917516,
+          "median_unsafe_m": 0.0,
+          "unsafe_m_per_km": 0.3911974095506235,
+          "share_paths_ge_10m_unsafe": 0.0
+        }
+      }
+    },
+    {
+      "train_tile": "test",
+      "test_tile": "train",
+      "pairs": 300,
+      "compared_pairs": 94,
+      "model": {
+        "cells": 40000,
+        "danger_cells": 11110,
+        "coverage_pred_ge_true": 0.93005,
+        "danger_flagged_by_coarse_slope": 0.5613861386138614,
+        "danger_flagged_by_model": 0.9933393339333934,
+        "safe_cells_blocked_by_model": 0.08999653859466944,
+        "safe_cells_blocked_by_coarse": 0.0,
+        "beta": [
+          0.648027434422719,
+          0.5643848662020643,
+          1.301821100842054,
+          19.83020359654813
+        ],
+        "feature_names": [
+          "intercept",
+          "coarse_slope_deg",
+          "roughness_deg",
+          "range_per_cell"
+        ]
+      },
+      "planners": {
+        "coarse_slope": {
+          "reached": 113,
+          "mean_length_m": 1316.9207722999104,
+          "mean_unsafe_m": 3.579358723616069,
+          "median_unsafe_m": 1.731489773641256,
+          "unsafe_m_per_km": 2.717975749873675,
+          "share_paths_ge_10m_unsafe": 0.07446808510638298
+        },
+        "learned_p95": {
+          "reached": 94,
+          "mean_length_m": 1332.1794379919397,
+          "mean_unsafe_m": 0.3125850261139205,
+          "median_unsafe_m": 0.0,
+          "unsafe_m_per_km": 0.23464183367452018,
+          "share_paths_ge_10m_unsafe": 0.0
+        },
+        "oracle_p95": {
+          "reached": 109,
+          "mean_length_m": 1322.846143024361,
+          "mean_unsafe_m": 0.3797647892672457,
+          "median_unsafe_m": 0.0,
+          "unsafe_m_per_km": 0.28708160149222445,
+          "share_paths_ge_10m_unsafe": 0.0
+        }
+      }
+    }
+  ],
+  "seconds": 32.4
+}
